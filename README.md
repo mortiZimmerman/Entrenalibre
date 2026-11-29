@@ -9,21 +9,21 @@ Aplicación Android nativa en español para organizar entrenamiento y algunos re
 Las siguientes capturas ilustran las pantallas principales y los flujos de EntrenaLibre. Los registros visibles en algunas imágenes son datos de ejemplo y no vienen precargados en la aplicación.
 
 <p>
-  <img src="docs/screenshots/01-inicio.jpg" alt="Inicio con resumen semanal y accesos rápidos" width="190" />
-  <img src="docs/screenshots/02-acciones-rapidas.jpg" alt="Menú de creación rápida para entrenamientos, registros, objetivos e intercambio CSV" width="190" />
-  <img src="docs/screenshots/03-entrenamientos-vacio.jpg" alt="Sección de entrenamientos vacía con opciones para crear, planificar e importar" width="190" />
+  <img src="https://raw.githubusercontent.com/mortiZimmerman/Entrenalibre/main/docs/screenshots/01-inicio.jpg" alt="Inicio con resumen semanal y accesos rápidos" width="190" />
+  <img src="https://raw.githubusercontent.com/mortiZimmerman/Entrenalibre/main/docs/screenshots/02-acciones-rapidas.jpg" alt="Menú de creación rápida para entrenamientos, registros, objetivos e intercambio CSV" width="190" />
+  <img src="https://raw.githubusercontent.com/mortiZimmerman/Entrenalibre/main/docs/screenshots/03-entrenamientos-vacio.jpg" alt="Sección de entrenamientos vacía con opciones para crear, planificar e importar" width="190" />
 </p>
 
 <p>
-  <img src="docs/screenshots/04-progreso-vacio.jpg" alt="Progreso sin registros de peso" width="190" />
-  <img src="docs/screenshots/05-alimentacion-vacia.jpg" alt="Sección de alimentación flexible en estado vacío" width="190" />
-  <img src="docs/screenshots/06-perfil-y-ajustes.jpg" alt="Perfil con privacidad, copias, FAQ y donaciones" width="190" />
+  <img src="https://raw.githubusercontent.com/mortiZimmerman/Entrenalibre/main/docs/screenshots/04-progreso-vacio.jpg" alt="Progreso sin registros de peso" width="190" />
+  <img src="https://raw.githubusercontent.com/mortiZimmerman/Entrenalibre/main/docs/screenshots/05-alimentacion-vacia.jpg" alt="Sección de alimentación flexible en estado vacío" width="190" />
+  <img src="https://raw.githubusercontent.com/mortiZimmerman/Entrenalibre/main/docs/screenshots/06-perfil-y-ajustes.jpg" alt="Perfil con privacidad, copias, FAQ y donaciones" width="190" />
 </p>
 
 <p>
-  <img src="docs/screenshots/07-entrenamientos-con-ejemplos.jpg" alt="Entrenamientos de ejemplo con ejercicios y controles" width="190" />
-  <img src="docs/screenshots/08-progreso-con-datos.jpg" alt="Gráfica de peso con datos de ejemplo" width="190" />
-  <img src="docs/screenshots/09-progreso-con-datos-continuacion.jpg" alt="Gráfica de peso y sección de objetivos con datos de ejemplo" width="190" />
+  <img src="https://raw.githubusercontent.com/mortiZimmerman/Entrenalibre/main/docs/screenshots/07-entrenamientos-con-ejemplos.jpg" alt="Entrenamientos de ejemplo con ejercicios y controles" width="190" />
+  <img src="https://raw.githubusercontent.com/mortiZimmerman/Entrenalibre/main/docs/screenshots/08-progreso-con-datos.jpg" alt="Gráfica de peso con datos de ejemplo" width="190" />
+  <img src="https://raw.githubusercontent.com/mortiZimmerman/Entrenalibre/main/docs/screenshots/09-progreso-con-datos-continuacion.jpg" alt="Gráfica de peso y sección de objetivos con datos de ejemplo" width="190" />
 </p>
 
 ## Funciones implementadas
