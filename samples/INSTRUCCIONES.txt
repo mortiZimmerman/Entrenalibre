@@ -1,0 +1,11 @@
+Plantilla CSV de EntrenaLibre
+
+1. Abre plantilla-entrenalibre.csv en Excel o LibreOffice.
+2. Conserva los encabezados de la primera fila.
+3. Añade una fila por ejercicio. Usa el mismo plan_name para agrupar ejercicios.
+4. exercise_name y plan_name son obligatorios. Los demás datos son opcionales.
+5. Guarda como CSV UTF-8 (separado por comas o punto y coma).
+6. En EntrenaLibre, elige Entrenos > Importar CSV y selecciona el archivo.
+
+Las filas con exercise_name vacío se omiten. La versión inicial importa series,
+repeticiones y notas; la importación de todos los campos vendrá en una versión futura.
