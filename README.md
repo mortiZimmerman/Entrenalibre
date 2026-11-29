@@ -38,7 +38,21 @@ En Android Studio, abre la carpeta raíz y espera a la sincronización de Gradle
 
 El APK debug, cuando se compile, queda en `app/build/outputs/apk/debug/app-debug.apk`. Para instalar en un dispositivo conectado, habilita depuración USB y ejecuta `./gradlew.bat installDebug`.
 
-Para preparar una versión release hace falta configurar firma propia en propiedades locales; no guardes claves en Git. Después ejecuta `./gradlew.bat assembleRelease`.
+### APK release firmado
+
+La variante release se firma si existe `release-signing.properties` en la raíz. Ese archivo y el keystore deben permanecer privados y fuera de Git. Para crear una clave en Windows:
+
+```powershell
+keytool -genkeypair -v -keystore "$env:USERPROFILE\.codex\keys\EntrenaLibre-release.jks" -alias entrenaLibre -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Crea `release-signing.properties` localmente con las propiedades `storeFile`, `storePassword`, `keyAlias` y `keyPassword`; `storeFile` debe señalar al keystore. Luego compila:
+
+```powershell
+.\gradlew.bat assembleRelease
+```
+
+El APK firmado queda en `app/build/outputs/apk/release/app-release.apk`. Guarda una copia segura del keystore y sus contraseñas: son necesarias para publicar actualizaciones con la misma identidad. Si no existe el archivo local de firma, Gradle produce una variante release sin firmar, que no se puede instalar directamente.
 
 ## Importación y exportación CSV
 
