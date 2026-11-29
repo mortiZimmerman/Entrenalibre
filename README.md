@@ -10,6 +10,7 @@ Aplicación Android nativa en español para organizar entrenamiento y algunos re
 - Crear, editar, duplicar, listar y eliminar entrenamientos; añadir ejercicios con series, repeticiones, peso y descanso.
 - Modo de sesión con temporizador, seguimiento de series por ejercicio, descanso configurable, pausa, notas y guardado en historial.
 - Registro opcional de peso, comidas y objetivos.
+- Gráfica de peso basada en registros reales, con filtros de 7, 30, 90, 180, 365 días y todo el historial; incluye resumen textual accesible.
 - Importación y exportación de planes CSV usando el selector de archivos de Android. El lector admite comillas, comas/punto y coma y saltos de línea.
 - Exportación y restauración JSON versionadas de entrenamientos, ejercicios, sesiones, peso, comidas y objetivos. La restauración añade los datos y pide confirmación antes de importar.
 - Tema claro/oscuro según Android, navegación inferior, etiquetas accesibles y donación PayPal voluntaria.

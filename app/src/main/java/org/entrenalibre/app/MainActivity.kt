@@ -8,8 +8,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -17,6 +20,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -56,6 +61,7 @@ private fun EntrenaLibre(dao: TrainingDao) {
     var selectedWorkout by remember { mutableStateOf<Workout?>(null) }
     var banner by remember { mutableStateOf<String?>(null) }
     var pendingBackup by remember { mutableStateOf<JSONObject?>(null) }
+    var weightPeriod by remember { mutableIntStateOf(30) }
     LaunchedEffect(banner) { banner?.let { snackbarHostState.showSnackbar(it); banner = null } }
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
@@ -101,6 +107,9 @@ private fun EntrenaLibre(dao: TrainingDao) {
                     item { Text("Progreso personal", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
                     item { SummaryCard("Sesiones", "${sessions.size} entrenamientos guardados", if (sessions.isEmpty()) "Empieza cuando quieras" else "Último: ${formatDate(sessions.first().startedAt)}") {} }
                     item { SummaryCard("Peso", weights.firstOrNull()?.let { "${it.kilograms} kg · ${formatDate(it.recordedAt)}" } ?: "Sin registros de peso", "Añadir registro") { dialog = "Registrar peso" } }
+                    item { Text("Evolución del peso", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                    item { Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(7, 30, 90, 180, 365, 0).forEach { days -> FilterChip(selected = weightPeriod == days, onClick = { weightPeriod = days }, label = { Text(if (days == 0) "Todo" else "${days}d") }) } } }
+                    item { WeightChart(weights.filter { weightPeriod == 0 || System.currentTimeMillis() - it.recordedAt <= weightPeriod.toLong() * 24 * 60 * 60 * 1000 }, onAdd = { dialog = "Registrar peso" }) }
                     item { SummaryCard("Objetivos", if (goals.isEmpty()) "Crea objetivos flexibles, a tu ritmo." else goals.joinToString(" · ") { it.name }, "Crear objetivo") { dialog = "Crear objetivo" } }
                     items(sessions.take(30)) { SummaryCard(it.workoutName, "${it.durationSeconds / 60} min · ${it.setsCompleted} series · ${formatDate(it.startedAt)}", it.notes.ifBlank { "Sesión completada" }) {} }
                 }
@@ -146,6 +155,30 @@ private fun EntrenaLibre(dao: TrainingDao) {
 }
 
 @Composable private fun EmptyCard(title: String, detail: String, action: String, onClick: () -> Unit) { Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp)) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.Start) { Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold); Text(detail); Button(onClick = onClick) { Text(action) } } } }
+
+@Composable private fun WeightChart(entries: List<WeightEntry>, onAdd: () -> Unit) {
+    val ordered = entries.sortedBy { it.recordedAt }
+    if (ordered.isEmpty()) { EmptyCard("Sin datos para este periodo", "Registra tu peso si te resulta útil. Este dato es opcional.", "Registrar peso", onAdd); return }
+    val min = (ordered.minOf { it.kilograms } - 1.0).coerceAtLeast(0.0)
+    val max = ordered.maxOf { it.kilograms } + 1.0
+    val range = (max - min).coerceAtLeast(1.0)
+    val summary = if (ordered.size < 2) "Un registro: ${ordered.last().kilograms} kilogramos el ${formatDate(ordered.last().recordedAt)}." else "${ordered.size} registros entre ${formatDate(ordered.first().recordedAt)} y ${formatDate(ordered.last().recordedAt)}. De ${ordered.first().kilograms} a ${ordered.last().kilograms} kilogramos."
+    val gridColor = MaterialTheme.colorScheme.outlineVariant
+    val lineColor = MaterialTheme.colorScheme.primary
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(summary, modifier = Modifier.semantics { contentDescription = "Gráfica de peso. $summary" }, style = MaterialTheme.typography.bodyMedium)
+        Canvas(Modifier.fillMaxWidth().height(190.dp).semantics { contentDescription = "Gráfica de líneas con ${ordered.size} registros de peso" }) {
+            val left = 12.dp.toPx(); val right = size.width - 12.dp.toPx(); val top = 12.dp.toPx(); val bottom = size.height - 12.dp.toPx()
+            for (step in 0..4) { val y = top + (bottom - top) * step / 4; drawLine(gridColor, Offset(left, y), Offset(right, y), strokeWidth = 1.dp.toPx()) }
+            if (ordered.size == 1) { val y = bottom - ((ordered.first().kilograms - min) / range).toFloat() * (bottom - top); drawCircle(lineColor, radius = 6.dp.toPx(), center = Offset((left + right) / 2, y)) }
+            else {
+                val points = ordered.mapIndexed { index, entry -> Offset(left + index.toFloat() / (ordered.size - 1) * (right - left), bottom - ((entry.kilograms - min) / range).toFloat() * (bottom - top)) }
+                points.zipWithNext().forEach { (a, b) -> drawLine(lineColor, a, b, strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round) }
+                points.forEach { drawCircle(lineColor, radius = 4.dp.toPx(), center = it) }
+            }
+        }
+    } }
+}
 
 @Composable private fun WorkoutCard(workout: Workout, dao: TrainingDao, onStart: () -> Unit, onEdit: () -> Unit, onDuplicate: () -> Unit, onDelete: () -> Unit, onExercise: () -> Unit) {
     val exercises by dao.exerciseFlow(workout.id).collectAsState(initial = emptyList())
