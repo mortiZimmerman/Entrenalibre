@@ -8,9 +8,6 @@ Aplicación Android nativa en español para organizar entrenamiento y algunos re
 
 Las siguientes capturas ilustran las pantallas principales y los flujos de EntrenaLibre. Los registros visibles en algunas imágenes son datos de ejemplo y no vienen precargados en la aplicación.
 
-<details>
-<summary>Ver las nueve capturas</summary>
-
 <p>
   <img src="docs/screenshots/01-inicio.jpg" alt="Inicio con resumen semanal y accesos rápidos" width="190" />
   <img src="docs/screenshots/02-acciones-rapidas.jpg" alt="Menú de creación rápida para entrenamientos, registros, objetivos e intercambio CSV" width="190" />
@@ -28,8 +25,6 @@ Las siguientes capturas ilustran las pantallas principales y los flujos de Entre
   <img src="docs/screenshots/08-progreso-con-datos.jpg" alt="Gráfica de peso con datos de ejemplo" width="190" />
   <img src="docs/screenshots/09-progreso-con-datos-continuacion.jpg" alt="Gráfica de peso y sección de objetivos con datos de ejemplo" width="190" />
 </p>
-
-</details>
 
 ## Funciones implementadas
 
