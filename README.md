@@ -1,0 +1,67 @@
+# EntrenaLibre
+
+Aplicación Android nativa en español para organizar entrenamiento y algunos registros de bienestar con almacenamiento local. La experiencia prioriza autonomía, descanso y uso sin cuenta.
+
+> Estado: primera versión funcional en desarrollo. La base Android y varios flujos locales están implementados; todavía no cumple todos los criterios del documento de producto. Consulta [alcance y limitaciones](#alcance-actual).
+
+## Funciones implementadas
+
+- Inicio con estados vacíos y resumen basado en los registros locales.
+- Crear, editar, duplicar, listar y eliminar entrenamientos; añadir ejercicios con series, repeticiones, peso y descanso.
+- Modo de sesión con temporizador, seguimiento de series por ejercicio, descanso configurable, pausa, notas y guardado en historial.
+- Registro opcional de peso, comidas y objetivos.
+- Importación y exportación de planes CSV usando el selector de archivos de Android. El lector admite comillas, comas/punto y coma y saltos de línea.
+- Exportación y restauración JSON versionadas de entrenamientos, ejercicios, sesiones, peso, comidas y objetivos. La restauración añade los datos y pide confirmación antes de importar.
+- Tema claro/oscuro según Android, navegación inferior, etiquetas accesibles y donación PayPal voluntaria.
+- Room como persistencia local; no se solicita acceso a red, cuenta ni permisos personales.
+
+## Tecnologías
+
+Kotlin, Jetpack Compose, Material 3, Room, Navigation Compose, Coroutines/Flow y Gradle Kotlin DSL.
+
+## Requisitos y ejecución
+
+- Android Studio reciente con JDK 17.
+- Android SDK Platform 36 y Build Tools instalados.
+- Gradle Wrapper incluido.
+
+En Android Studio, abre la carpeta raíz y espera a la sincronización de Gradle. Desde terminal:
+
+```powershell
+./gradlew.bat assembleDebug
+./gradlew.bat testDebugUnitTest
+```
+
+El APK debug, cuando se compile, queda en `app/build/outputs/apk/debug/app-debug.apk`. Para instalar en un dispositivo conectado, habilita depuración USB y ejecuta `./gradlew.bat installDebug`.
+
+Para preparar una versión release hace falta configurar firma propia en propiedades locales; no guardes claves en Git. Después ejecuta `./gradlew.bat assembleRelease`.
+
+## Importación y exportación CSV
+
+Usa **Entrenos → Importar CSV** para elegir un CSV UTF-8. Las columnas requeridas son `plan_name` y `exercise_name`; `sets`, `reps` y `notes` son opcionales. Se aceptan coma o punto y coma como separador. Cada fila crea un ejercicio dentro del plan indicado. La opción **Descargar plantilla CSV** genera encabezados para abrir en Excel o LibreOffice. **Exportar** escribe el plan actual con las columnas completas de la plantilla.
+
+La importación añade planes; no sobrescribe los existentes. La versión inicial reconoce los campos esenciales de entrenamiento; aún no conserva todos los valores de la plantilla al importar.
+
+## Copias de seguridad
+
+En Perfil, **Crear copia de seguridad JSON** exporta un JSON versionado con entrenamientos, ejercicios, sesiones, peso, comidas y objetivos. **Restaurar copia JSON o importar CSV** valida el formato y pide confirmación; la restauración añade los registros sin eliminarlos. Las preferencias de interfaz aún no forman parte del respaldo.
+
+## Privacidad
+
+Los datos se guardan en una base local Room. La aplicación no requiere conexión ni crea cuenta. Desinstalarla puede borrar los datos internos de Android; exporta una copia antes. La opción de eliminar datos borra los registros locales de la aplicación.
+
+## Licencia
+
+El código se distribuye bajo **PolyForm Noncommercial 1.0.0**. Permite usar, modificar y redistribuir el software con fines no comerciales, bajo los términos de la licencia. Restringe el uso comercial. No es una licencia aprobada por OSI, por lo que este proyecto se describe como software de uso libre no comercial y no como software de código abierto. La licencia no ofrece consejo legal; para uso comercial hay que solicitar permiso al titular.
+
+## Donaciones
+
+Las donaciones son voluntarias y no habilitan funciones. [PayPal](https://paypal.me/mauortiz2002).
+
+## Contribuir
+
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) y [PRIVACY.md](PRIVACY.md).
+
+## Alcance actual
+
+La primera iteración aún no implementa planificación semanal editable, biblioteca completa de ejercicios, recordatorios, gráficas, unidades/preferencias configurables ni traducciones. El historial guarda el total de series completadas por sesión, pero aún no conserva el detalle de cada serie. La cobertura automatizada actual se centra en CSV; hacen falta más pruebas de interfaz, base de datos, restauración y accesibilidad.
