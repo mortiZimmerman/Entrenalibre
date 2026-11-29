@@ -23,6 +23,8 @@ data class Exercise(
     val reps: String = "8–12",
     val weightKg: Double? = null,
     val durationSeconds: Int? = null,
+    val distanceKm: Double? = null,
+    val exerciseType: String = "Fuerza",
     val restSeconds: Int = 60,
     val notes: String = ""
 )
@@ -34,7 +36,7 @@ data class WorkoutSession(@PrimaryKey(autoGenerate = true) val id: Long = 0, val
 data class WeightEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val kilograms: Double, val recordedAt: Long = System.currentTimeMillis(), val notes: String = "")
 
 @Entity(tableName = "food_entries")
-data class FoodEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val name: String, val meal: String, val recordedAt: Long = System.currentTimeMillis(), val notes: String = "")
+data class FoodEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val name: String, val meal: String, val recordedAt: Long = System.currentTimeMillis(), val quantity: String? = null, val calories: Int? = null, val proteinGrams: Double? = null, val carbohydratesGrams: Double? = null, val fatGrams: Double? = null, val notes: String = "")
 
 @Entity(tableName = "goals")
 data class Goal(@PrimaryKey(autoGenerate = true) val id: Long = 0, val name: String, val target: String, val createdAt: Long = System.currentTimeMillis(), val active: Boolean = true)
@@ -73,5 +75,5 @@ interface TrainingDao {
     @Query("DELETE FROM goals") suspend fun clearGoals()
 }
 
-@Database(entities = [Workout::class, Exercise::class, WorkoutSession::class, WeightEntry::class, FoodEntry::class, Goal::class], version = 1, exportSchema = true)
+@Database(entities = [Workout::class, Exercise::class, WorkoutSession::class, WeightEntry::class, FoodEntry::class, Goal::class], version = 3, exportSchema = true)
 abstract class AppDatabase : RoomDatabase() { abstract fun trainingDao(): TrainingDao }

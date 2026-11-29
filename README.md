@@ -7,9 +7,10 @@ Aplicación Android nativa en español para organizar entrenamiento y algunos re
 ## Funciones implementadas
 
 - Inicio con estados vacíos y resumen basado en los registros locales.
-- Crear, editar, duplicar, listar y eliminar entrenamientos; añadir ejercicios con series, repeticiones, peso y descanso.
+- Crear, editar, duplicar, listar y eliminar entrenamientos; añadir ejercicios con series, repeticiones, peso, duración, distancia y descanso.
+- Plan semanal de lunes a domingo para asignar entrenamientos guardados y ver los días libres.
 - Modo de sesión con temporizador, seguimiento de series por ejercicio, descanso configurable, pausa, notas y guardado en historial.
-- Registro opcional de peso, comidas y objetivos.
+- Registro opcional de peso, comidas, cantidad, calorías/macros opcionales y objetivos.
 - Gráfica de peso basada en registros reales, con filtros de 7, 30, 90, 180, 365 días y todo el historial; incluye resumen textual accesible.
 - Importación y exportación de planes CSV usando el selector de archivos de Android. El lector admite comillas, comas/punto y coma y saltos de línea.
 - Exportación y restauración JSON versionadas de entrenamientos, ejercicios, sesiones, peso, comidas y objetivos. La restauración añade los datos y pide confirmación antes de importar.
@@ -29,8 +30,10 @@ Kotlin, Jetpack Compose, Material 3, Room, Navigation Compose, Coroutines/Flow y
 En Android Studio, abre la carpeta raíz y espera a la sincronización de Gradle. Desde terminal:
 
 ```powershell
-./gradlew.bat assembleDebug
-./gradlew.bat testDebugUnitTest
+.\gradlew.bat assembleDebug
+.\gradlew.bat testDebugUnitTest
+.\gradlew.bat connectedDebugAndroidTest
+.\gradlew.bat lintDebug
 ```
 
 El APK debug, cuando se compile, queda en `app/build/outputs/apk/debug/app-debug.apk`. Para instalar en un dispositivo conectado, habilita depuración USB y ejecuta `./gradlew.bat installDebug`.
@@ -41,7 +44,7 @@ Para preparar una versión release hace falta configurar firma propia en propied
 
 Usa **Entrenos → Importar CSV** para elegir un CSV UTF-8. Las columnas requeridas son `plan_name` y `exercise_name`; `sets`, `reps` y `notes` son opcionales. Se aceptan coma o punto y coma como separador. Cada fila crea un ejercicio dentro del plan indicado. La opción **Descargar plantilla CSV** genera encabezados para abrir en Excel o LibreOffice. **Exportar** escribe el plan actual con las columnas completas de la plantilla.
 
-La importación añade planes; no sobrescribe los existentes. La versión inicial reconoce los campos esenciales de entrenamiento; aún no conserva todos los valores de la plantilla al importar.
+La importación añade entrenamientos; no sobrescribe los existentes. Conserva día, nombre, tipo de ejercicio, series, repeticiones, peso, duración, distancia, descanso y notas. La app valida el archivo antes de importar, aunque aún no ofrece una pantalla de previsualización previa.
 
 ## Copias de seguridad
 
@@ -65,4 +68,4 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUC
 
 ## Alcance actual
 
-La primera iteración aún no implementa planificación semanal editable, biblioteca completa de ejercicios, recordatorios, gráficas, unidades/preferencias configurables ni traducciones. El historial guarda el total de series completadas por sesión, pero aún no conserva el detalle de cada serie. La cobertura automatizada actual se centra en CSV; hacen falta más pruebas de interfaz, base de datos, restauración y accesibilidad.
+Siguen pendientes una biblioteca global de ejercicios, recordatorios/notificaciones, gráficas de entrenamientos (la de peso sí está implementada), rutinas múltiples/repetición y copia de semana, medidas corporales, fechas personalizables, unidades/preferencias de perfil, traducciones y detalle de cada serie en el historial. La app exporta una plantilla CSV compatible con Excel, pero no importa ni exporta libros XLSX. La importación CSV valida antes de escribir, pero no muestra previsualización. TalkBack no se ha validado manualmente; faltan pruebas UI amplias de formularios, agenda, backup, accesibilidad y navegación en varios tamaños de pantalla.
